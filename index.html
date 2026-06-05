@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THREADLAB // Premium Neo-Industrial Retail Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #08080a;
+        }
+        .tech-font { font-family: 'Space Grotesk', sans-serif; }
+        
+        /* Interactive Grid Matrix Accents */
+        .glass-card {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(15, 15, 18, 0.6);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        /* 3D Viewport Mechanics */
+        .stage-3d {
+            perspective: 2000px;
+            transform-style: preserve-3d;
+        }
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+        }
+        .depth-high {
+            transform: translateZ(60px);
+        }
+        
+        /* Custom Elegant Scrollbar Layout */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08080a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222225;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #44444a;
+        }
+    </style>
+</head>
+<body class="text-neutral-200 overflow-x-hidden antialiased">
+
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full sm:w-[450px] bg-[#0b0b0d] border-l border-white/10 z-[100] transform translate-x-full transition-transform duration-500 ease-out p-6 flex flex-col justify-between">
+        <div>
+            <div class="flex justify-between items-center pb-6 border-b border-white/5">
+                <span class="tech-font text-sm font-bold tracking-widest text-white">[ ALLOCATED UNITS ]</span>
+                <button onclick="toggleCart(false)" class="text-neutral-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items-container" class="py-6 space-y-6 overflow-y-auto max-h-[60vh]">
+                <p class="text-xs text-neutral-600 uppercase tracking-wider text-center py-12 tech-font">No Modules Selected Internally.</p>
+            </div>
+        </div>
+
+        <div class="border-t border-white/5 pt-6 space-y-4">
+            <div class="flex justify-between text-sm tech-font">
+                <span class="text-neutral-500 uppercase tracking-widest">Aggregate Value</span>
+                <span id="cart-total" class="text-white font-bold">$0.00</span>
+            </div>
+            <button class="w-full bg-white text-black text-xs uppercase tracking-widest py-4 font-bold transition-colors hover:bg-neutral-200 tech-font">
+                Initialize Secure Checkout Sequence
+            </button>
+        </div>
+    </div>
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] hidden opacity-0 transition-opacity duration-500"></div>
+
+    <nav class="fixed w-full z-50 bg-[#08080a]/70 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-2.5 h-2.5 bg-white rotate-45 transition-transform group-hover:rotate-90"></div>
+                    <span class="tech-font text-lg font-bold tracking-[0.25em] text-white">THREADLAB<span class="text-neutral-600 font-light">//</span></span>
+                </a>
+                
+                <div class="hidden md:flex space-x-10 text-[11px] tracking-[0.2em] uppercase font-medium text-neutral-400 tech-font">
+                    <a href="#hero" class="hover:text-white transition-colors">01 // Showcase</a>
+                    <a href="#catalog" class="hover:text-white transition-colors">02 // Inventory</a>
+                    <a href="#about" class="hover:text-white transition-colors">03 // About</a>
+                    <a href="#contact" class="hover:text-white transition-colors">04 // Secure Comms</a>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <button onclick="toggleCart(true)" class="relative glass-card border border-white/10 px-5 py-2.5 text-xs uppercase tracking-widest font-bold text-white transition-all hover:bg-white hover:text-black tech-font">
+                        Chamber <span class="text-neutral-500 group-hover:text-black">[</span> <span id="cart-counter" class="text-emerald-400">0</span> <span class="text-neutral-500">]</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="min-h-screen flex items-center pt-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-full grid grid-cols-5 pointer-events-none opacity-[0.015]">
+            <div class="border-r border-white h-full"></div>
+            <div class="border-r border-white h-full"></div>
+            <div class="border-r border-white h-full"></div>
+            <div class="border-r border-white h-full"></div>
+            <div></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20 py-12">
+            
+            <div class="lg:col-span-5 space-y-8 order-2 lg:order-1">
+                <div class="inline-flex items-center space-x-2 bg-neutral-900 border border-white/5 px-3 py-1.5 text-[9px] tracking-[0.2em] uppercase tech-font text-neutral-400">
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
+                    <span>SYSTEM MATRIX // DROP DECK ONLINE</span>
+                </div>
+                
+                <h1 id="hero-title" class="tech-font text-5xl sm:text-6xl xl:text-7xl font-bold text-white tracking-tighter leading-[0.95] uppercase">
+                    FUTURETHREAT <br><span class="text-neutral-500 font-light">OVERCOAT</span>
+                </h1>
+                
+                <p id="hero-desc" class="text-neutral-400 text-sm max-w-sm leading-relaxed font-light">
+                    An architectural, multi-pocket modular framework designed to shield against harsh urban variables. Water-repellent raw composition combined with a carbon weave layout.
+                </p>
+
+                <div class="grid grid-cols-2 gap-4 border-t border-b border-white/10 py-6 max-w-md text-xs tech-font text-neutral-400">
+                    <div>
+                        <span class="block text-[9px] text-neutral-600 uppercase tracking-widest mb-1">Material Composition</span>
+                        <span id="hero-spec-1" class="text-neutral-200">Graphene-infused shell</span>
+                    </div>
+                    <div>
+                        <span class="block text-[9px] text-neutral-600 uppercase tracking-widest mb-1">Utility Classification</span>
+                        <span id="hero-spec-2" class="text-neutral-200">6 Detachable Chambers</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-8 pt-2">
+                    <span id="hero-price" class="tech-font text-3xl font-bold text-white">$890.00</span>
+                    <button id="hero-action-btn" class="bg-white text-black px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-neutral-200 transition-all tech-font">
+                        Secure Module Allocation
+                    </button>
+                </div>
+                
+                <div class="flex items-center space-x-4 pt-4 tech-font text-xs">
+                    <button onclick="changeActiveHero(0)" class="text-white hero-index font-bold transition-all">01</button>
+                    <span class="text-neutral-800">/</span>
+                    <button onclick="changeActiveHero(1)" class="text-neutral-600 hero-index hover:text-white transition-all">02</button>
+                    <span class="text-neutral-800">/</span>
+                    <button onclick="changeActiveHero(2)" class="text-neutral-600 hero-index hover:text-white transition-all">03</button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 order-1 lg:order-2 flex justify-center items-center h-[400px] sm:h-[550px] w-full stage-3d relative">
+                <div class="absolute w-[300px] h-[300px] sm:w-[480px] sm:h-[480px] border border-white/[0.03] rounded-full pointer-events-none"></div>
+                <div class="absolute w-[180px] h-[180px] sm:w-[280px] sm:h-[280px] border border-dashed border-white/[0.05] rounded-full pointer-events-none"></div>
+
+                <div id="hero-3d-card" class="card-3d relative w-72 h-96 sm:w-80 sm:h-[450px] bg-[#0f0f12] border border-white/10 p-4 shadow-[0_50px_100px_rgba(0,0,0,0.9)]">
+                    <div class="w-full h-full overflow-hidden bg-neutral-900 relative">
+                        <img id="hero-card-img" src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80" alt="Threadlab Shell Active Viewport" class="w-full h-full object-cover grayscale contrast-125 transition-all duration-500 scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    </div>
+                    
+                    <div class="absolute top-8 left-8 tech-font text-[9px] tracking-[0.25em] text-white/40 uppercase depth-high">
+                        [ SYSTEM DROP MODULE // 04 ]
+                    </div>
+                    <div class="absolute bottom-8 left-8 right-8 flex justify-between items-end depth-high">
+                        <div>
+                            <span id="hero-card-title" class="block tech-font text-xs uppercase tracking-widest text-white font-bold">EDTN-04 OVERCOAT</span>
+                            <span class="tech-font text-[9px] text-emerald-400 tracking-wider">SECURE CONNECT STATE</span>
+                        </div>
+                        <div class="w-1.5 h-1.5 bg-white animate-square"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <section id="catalog" class="py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-8">
+            <div>
+                <span class="tech-font text-xs uppercase tracking-widest text-neutral-500 block mb-2">// CATALOG TERMINAL STATIONS</span>
+                <h2 class="tech-font text-3xl sm:text-4xl font-bold text-white tracking-tight">AVAILABLE CONFIGURATIONS</h2>
+            </div>
+            <div class="tech-font text-xs text-neutral-400 flex space-x-8 uppercase tracking-widest border-b border-white/5 pb-2 w-full md:w-auto">
+                <span class="text-white border-b border-white pb-2 cursor-pointer">01 // All Modules</span>
+                <span class="hover:text-white cursor-pointer transition-colors pb-2">02 // Outerwear</span>
+                <span class="hover:text-white cursor-pointer transition-colors pb-2">03 // Accessories</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid-root">
+            </div>
+    </section>
+
+    <section id="about" class="py-32 border-t border-white/5 bg-[#0b0b0d]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="tech-font text-xs uppercase tracking-widest text-neutral-500 block">// ORIGIN METRICS & PHILOSOPHY</span>
+                    <h2 class="tech-font text-4xl font-bold tracking-tight text-white uppercase">ARCHITECTURAL TEXTILES FOR CIVIL UNREST.</h2>
+                    <p class="text-neutral-400 text-sm leading-relaxed font-light">
+                        ThreadLab was established to bridge tactical physical defensive properties with sharp minimal streetwear silhouettes. Operating out of specialized manufacturing cells, our focus remains on structural execution over seasonal trends.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/10 tech-font">
+                        <div>
+                            <span class="block text-xl font-bold text-white">0%</span>
+                            <span class="text-[9px] uppercase text-neutral-500 tracking-wider">Unused Structural Offcuts</span>
+                        </div>
+                        <div>
+                            <span class="block text-xl font-bold text-white">12.5k</span>
+                            <span class="text-[9px] uppercase text-neutral-500 tracking-wider">Verified Global Units</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-12 gap-4">
+                    <div class="col-span-8 overflow-hidden border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Laboratory Framework Environment" class="w-full h-80 object-cover grayscale contrast-125 transition-transform duration-700 hover:scale-105">
+                    </div>
+                    <div class="col-span-4 overflow-hidden border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=400&q=80" alt="Garment Processing Deck" class="w-full h-80 object-cover grayscale contrast-125 transition-transform duration-700 hover:scale-105">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                
+                <div class="lg:col-span-4 space-y-6">
+                    <div>
+                        <span class="tech-font text-xs uppercase tracking-widest text-neutral-500 block mb-2">// COMMUNICATE INDEX</span>
+                        <h2 class="tech-font text-3xl font-bold text-white uppercase tracking-tight">STATION CONSOLE</h2>
+                    </div>
+                    <p class="text-neutral-400 text-sm font-light leading-relaxed">
+                        Initiate communication lines directly with client-relation protocols. Enterprise requests, distribution pathways, or structural tracking lines are verified within 24 operational hours.
+                    </p>
+
+                    <div class="space-y-4 pt-6 text-xs tech-font text-neutral-400 border-t border-white/5">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-terminal text-neutral-600"></i>
+                            <span>ROOT PROTOCOL // core@threadlab.net</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-location-crosshairs text-neutral-600"></i>
+                            <span>GRID MATRIX 04 // Shibuya-ku, Tokyo, JP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 glass-card border border-white/10 p-8">
+                    <form onsubmit="handleFormSubmission(event)" class="space-y-6 tech-font text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="block uppercase tracking-widest text-neutral-500 text-[10px]">OPERATOR IDENTIFIER *</label>
+                                <input type="text" required placeholder="Ex. JOHN_DOE" class="w-full bg-neutral-900/50 border border-white/10 p-4 text-white uppercase tracking-wider focus:outline-none focus:border-white transition-colors font-mono">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block uppercase tracking-widest text-neutral-500 text-[10px]">RESPONSE PATHWAY (EMAIL) *</label>
+                                <input type="email" required placeholder="Ex. OPERATOR@DOMAIN.COM" class="w-full bg-neutral-900/50 border border-white/10 p-4 text-white uppercase tracking-wider focus:outline-none focus:border-white transition-colors font-mono">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block uppercase tracking-widest text-neutral-500 text-[10px]">TRANSMISSION CATEGORY</label>
+                            <select class="w-full bg-neutral-900/50 border border-white/10 p-4 text-white uppercase tracking-wider focus:outline-none focus:border-white transition-colors">
+                                <option class="bg-neutral-950">01 // Order Logistics Allocation</option>
+                                <option class="bg-neutral-950">02 // Textile Technical Defect</option>
+                                <option class="bg-neutral-950">03 // B2B Distribution Inquiries</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block uppercase tracking-widest text-neutral-500 text-[10px]">PAYLOAD TEXT (MESSAGE) *</label>
+                            <textarea rows="4" required placeholder="INPUT ENCRYPTED TRANSACTION PARTICULARS..." class="w-full bg-neutral-900/50 border border-white/10 p-4 text-white uppercase tracking-wider focus:outline-none focus:border-white transition-colors font-mono"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-white text-black font-bold uppercase tracking-widest py-4 transition-colors hover:bg-neutral-200">
+                            Broadcast Payload Line
+                        </button>
+                    </form>
+                    <div id="form-success-alert" class="hidden mt-4 bg-emerald-950/40 border border-emerald-500/30 p-4 text-emerald-400 text-xs text-center uppercase tracking-widest tech-font">
+                        [ Transmission broadcast complete. Line pipeline secure. ]
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="manifesto" class="py-32 bg-white text-black relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="tech-font text-xs uppercase tracking-widest text-neutral-400 font-bold block">// STRUCTURAL MANIFESTO</span>
+                    <h2 class="tech-font text-4xl sm:text-5xl font-bold tracking-tighter text-black leading-[0.95]">REWRITING HUMAN UTILITY CONSTRAINTS.</h2>
+                    <p class="text-neutral-700 text-sm leading-relaxed font-light">
+                        ThreadLab constructs adaptive modular armor systems tailored to endure sudden shifting micro-climates. Our processing environments transmute reclaimed carbon waste into premium performance fabrics.
+                    </p>
+                    <div class="pt-6 border-t border-black/10 flex items-center space-x-3">
+                        <div class="w-2 h-2 bg-black rotate-45"></div>
+                        <span class="tech-font text-xs uppercase tracking-widest font-bold">OPERATIONAL NETWORK // TYO // NYC</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-12 gap-4 items-center">
+                    <div class="col-span-7">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Lab Metrics Blueprint Frame" class="w-full object-cover h-[450px] grayscale contrast-125">
+                    </div>
+                    <div class="col-span-5 space-y-4">
+                        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=400&q=80" alt="Material Weave Detail" class="w-full object-cover h-52 grayscale contrast-125">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="Technical Layout Configuration" class="w-full object-cover h-52 grayscale contrast-125">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#040405] text-neutral-500 text-xs py-20 border-t border-white/5 tech-font">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2 text-white">
+                    <div class="w-2 h-2 bg-white rotate-45"></div>
+                    <span class="font-bold tracking-widest text-sm">THREADLAB // SYSTEM</span>
+                </div>
+                <p class="text-[11px] text-neutral-600 max-w-xs leading-relaxed">High-performance technical apparel matrices optimized for cross-border transit protection modules.</p>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white text-[11px] uppercase tracking-widest font-bold">// MODULE DEPRT</h4>
+                <ul class="space-y-2 text-[11px] text-neutral-400">
+                    <li><a href="#" class="hover:text-white transition-colors">Modular Layering Shells</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Tactical Harness Arrays</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Carbon Weave Accents</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white text-[11px] uppercase tracking-widest font-bold">// ROUTING INF</h4>
+                <ul class="space-y-2 text-[11px] text-neutral-400">
+                    <li><a href="#" class="hover:text-white transition-colors">Track Allocation Route</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Encryption Checkout API</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Global Supply Manifesto</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white text-[11px] uppercase tracking-widest font-bold">// COMMS REGISTRY</h4>
+                <div class="flex items-center border border-white/10 bg-black">
+                    <input type="email" placeholder="INPUT_COMM_NODE" class="bg-transparent text-[10px] p-3 w-full focus:outline-none text-white uppercase font-mono tracking-widest">
+                    <button class="p-3 text-white hover:text-neutral-400 border-l border-white/10"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[10px] text-neutral-700 tracking-widest uppercase">
+            <p>© 2026 THREADLAB INCORPORATED. SECURE SYSTEM NET RECOVERY COMPLIANT.</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0 text-neutral-500">
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram text-sm"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-discord text-sm"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-x-twitter text-sm"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Matrix Catalog Sources
+        const heroRegistry = [
+            {
+                id: "ht-01",
+                title: "FUTURETHREAT <br><span class='text-neutral-500 font-light'>OVERCOAT</span>",
+                cardTitle: "EDTN-04 OVERCOAT",
+                desc: "An architectural, multi-pocket modular framework designed to shield against harsh urban variables. Water-repellent raw composition combined with a carbon weave layout.",
+                spec1: "Graphene-infused shell",
+                spec2: "6 Detachable Chambers",
+                price: "$890.00",
+                rawPrice: 890,
+                img: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "ht-02",
+                title: "STEALTH SUIT <br><span class='text-neutral-500 font-light'>FRAMEWORK</span>",
+                cardTitle: "LAB TAILORED SUIT",
+                desc: "Laser cut internal structural integrity designed for seamless kinetic flexibility. Lightweight matrix weave engineered for internal thermoregulation zones.",
+                spec1: "Laser Bound Neoprene",
+                spec2: "Internal Thermal Grid",
+                price: "$1,150.00",
+                rawPrice: 1150,
+                img: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "ht-03",
+                title: "ASYMMETRIC <br><span class='text-neutral-500 font-light'>TECH MATRIX</span>",
+                cardTitle: "ASYM-02 MATRIX",
+                desc: "High-density nylon construction outfitted with rapid tactical magnetic Fidlock buckles along modular hardpoints. Completely customizable payload harness layout.",
+                spec1: "Ballistic Ripstop Grid",
+                spec2: "Fidlock Magnetic Locks",
+                price: "$620.00",
+                rawPrice: 620,
+                img: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        const inventoryCatalog = [
+            { id: "tl-01", title: "Modular Utility Trench", price: 890, cat: "Outerwear", img: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=600&q=80", tag: "LIMITED DROPS" },
+            { id: "tl-02", title: "Kevlar Weave Kinetic Suit", price: 1150, cat: "Suits", img: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80", tag: "ALLOCATION READY" },
+            { id: "tl-03", title: "Asymmetric Shell Array", price: 620, cat: "Outerwear", img: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80", tag: "STATION RESTOCK" },
+            { id: "tl-04", title: "Carbon-Fiber Vest Rig", price: 410, cat: "Accessories", img: "https://images.unsplash.com/photo-1519754111327-049615a99ff1?auto=format&fit=crop&w=600&q=80", tag: "MINIMAL LOADOUT" },
+            { id: "tl-05", title: "Modular Tech Balaclava", price: 180, cat: "Accessories", img: "https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?auto=format&fit=crop&w=600&q=80", tag: "PROTECTION UNIT" },
+            { id: "tl-06", title: "Waterproof Cargo Module", price: 340, cat: "Outerwear", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80", tag: "EXPEDITION GRADE" }
+        ];
+
+        let cartState = [];
+        let activeHeroIndex = 0;
+
+        // CART DRAWER MECHANICS
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if(open) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 500);
+            }
+        }
+
+        // CART ARCHITECTURE RENDER PIPELINE
+        function syncCartDOM() {
+            const container = document.getElementById('cart-items-container');
+            const counter = document.getElementById('cart-counter');
+            const total = document.getElementById('cart-total');
+            
+            const totalUnits = cartState.reduce((acc, item) => acc + item.qty, 0);
+            counter.innerText = totalUnits;
+            
+            if(cartState.length === 0) {
+                container.innerHTML = `<p class="text-xs text-neutral-600 uppercase tracking-wider text-center py-12 tech-font">No Modules Selected Internally.</p>`;
+                total.innerText = "$0.00";
+                return;
+            }
+
+            container.innerHTML = cartState.map((item, index) => `
+                <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                    <div class="flex items-center space-x-4">
+                        <img src="${item.img}" class="w-12 h-16 object-cover grayscale border border-white/10" />
+                        <div>
+                            <h4 class="tech-font text-xs uppercase text-white font-bold tracking-wider">${item.title}</h4>
+                            <p class="text-[10px] text-neutral-500 font-mono mt-0.5">${item.qty} x $${item.price}.00</p>
+                        </div>
+                    </div>
+                    <button onclick="removeItemFromCart(${index})" class="text-neutral-600 hover:text-red-400 transition-colors">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            const grandTotal = cartState.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            total.innerText = `$${grandTotal.toLocaleString()}.00`;
+        }
+
+        function addItemToCart(id, title, price, img) {
+            const existing = cartState.find(item => item.id === id);
+            if(existing) {
+                existing.qty += 1;
+            } else {
+                cartState.push({ id, title, price, img, qty: 1 });
+            }
+            syncCartDOM();
+            toggleCart(true);
+        }
+
+        function removeItemFromCart(index) {
+            cartState.splice(index, 1);
+            syncCartDOM();
+        }
+
+        // DYNAMIC HIGH-FIDELITY GRID MATRIX ENGINE
+        function renderCatalog() {
+            const gridRoot = document.getElementById('product-grid-root');
+            gridRoot.innerHTML = inventoryCatalog.map(item => `
+                <div class="group glass-card p-4 flex flex-col justify-between h-[520px]">
+                    <div>
+                        <div class="overflow-hidden bg-[#141417] relative h-80 w-full mb-6 flex items-center justify-center border border-white/5">
+                            <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover object-center grayscale contrast-125 transition-transform duration-700 ease-out group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/10 mix-blend-multiply"></div>
+                            ${item.tag ? `<span class="absolute top-4 left-4 border border-white/20 bg-black/80 backdrop-blur-md text-white text-[9px] uppercase tracking-widest px-2.5 py-1 tech-font font-bold">${item.tag}</span>` : ''}
+                        </div>
+                        <div class="flex justify-between items-start mb-2 gap-4 px-1">
+                            <div class="min-w-0">
+                                <h3 class="tech-font font-bold text-white tracking-wide text-base truncate uppercase">${item.title}</h3>
+                                <p class="tech-font text-[10px] text-neutral-500 uppercase tracking-widest mt-0.5">Category // ${item.cat}</p>
+                            </div>
+                            <span class="tech-font font-medium text-white text-base">$${item.price}.00</span>
+                        </div>
+                    </div>
+                    <div class="px-1 pt-4">
+                        <button onclick="addItemToCart('${item.id}', '${item.title}', ${item.price}, '${item.img}')" class="w-full bg-white text-black text-xs uppercase tracking-widest py-4 font-bold transition-all hover:bg-neutral-200 tech-font rounded-none">Add To Cart // Allocate</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // PARALLAX 3D MATRIX REACTION (Floating Viewport Tracking)
+        const frameViewport = document.getElementById('hero-3d-card');
+        window.addEventListener('mousemove', (e) => {
+            const deltaX = (window.innerWidth / 2 - e.clientX) * 0.04;
+            const deltaY = (window.innerHeight / 2 - e.clientY) * 0.04;
+            frameViewport.style.transform = `rotateY(${deltaX}deg) rotateX(${-deltaY}deg)`;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            frameViewport.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // HERO CAROUSEL SWITCH ENGINE
+        function changeActiveHero(idx) {
+            activeHeroIndex = idx;
+            const target = heroRegistry[idx];
+
+            document.getElementById('hero-title').innerHTML = target.title;
+            document.getElementById('hero-card-title').innerText = target.cardTitle;
+            document.getElementById('hero-desc').innerText = target.desc;
+            document.getElementById('hero-spec-1').innerText = target.spec1;
+            document.getElementById('hero-spec-2').innerText = target.spec2;
+            document.getElementById('hero-price').innerText = target.price;
+
+            frameViewport.style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('hero-card-img').src = target.img;
+                frameViewport.style.opacity = '1';
+            }, 150);
+
+            const dots = document.querySelectorAll('.hero-index');
+            dots.forEach((dot, i) => {
+                if(i === idx) {
+                    dot.classList.add('text-white', 'font-bold');
+                    dot.classList.remove('text-neutral-600');
+                } else {
+                    dot.classList.remove('text-white', 'font-bold');
+                    dot.classList.add('text-neutral-600');
+                }
+            });
+
+            document.getElementById('hero-action-btn').onclick = () => {
+                addItemToCart(target.id, target.cardTitle, target.rawPrice, target.img);
+            };
+        }
+
+        // FORM SUBMISSION EVENT SYSTEM
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            const successAlert = document.getElementById('form-success-alert');
+            successAlert.classList.remove('hidden');
+            event.target.reset();
+            setTimeout(() => {
+                successAlert.classList.add('hidden');
+            }, 5000);
+        }
+
+        // INITIAL LIFE RUNTIME TRIGGER
+        window.onload = () => {
+            renderCatalog();
+            changeActiveHero(0);
+        };
+    </script>
+</body>
+</html>
